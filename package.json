@@ -10,14 +10,26 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": ["onLanguage:jinja2"],
+  "activationEvents": [
+    "onLanguage:jinja",
+    "onLanguage:jinja2",
+    "onLanguage:jinja-html",
+    "onLanguage:jinja-css",
+    "onLanguage:jinja-scss",
+    "onLanguage:jinja-javascript",
+    "onLanguage:jinja-json",
+    "onLanguage:jinja-xml",
+    "onLanguage:jinja-yaml",
+    "onLanguage:jinja-markdown",
+    "onLanguage:jinja-txt"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "menus": {
       "editor/title": [
         {
           "command": "jinja2-comment-toggler.toggleComments",
-          "when": "resourceLangId == jinja2",
+          "when": "resourceLangId == jinja || resourceLangId == jinja2 || resourceLangId == jinja-html || resourceLangId == jinja-css || resourceLangId == jinja-scss || resourceLangId == jinja-javascript || resourceLangId == jinja-json || resourceLangId == jinja-xml || resourceLangId == jinja-yaml || resourceLangId == jinja-markdown || resourceLangId == jinja-txt",
           "group": "navigation"
         }
       ]
