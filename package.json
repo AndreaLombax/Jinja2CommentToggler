@@ -1,5 +1,6 @@
 {
   "name": "Jinja2CommentToggler",
+  "publisher": "Andrea-Lombardi",
   "displayName": "jinja2-comment-toggler",
   "description": "Toggle the visibility of comments in Jinja2 files",
   "version": "0.0.1",
