@@ -1,9 +1,13 @@
 {
   "name": "Jinja2CommentToggler",
   "publisher": "Andrea-Lombardi",
-  "displayName": "jinja2-comment-toggler",
-  "description": "Toggle the visibility of comments in Jinja2 files",
-  "version": "0.0.2",
+  "displayName": "Jinja2CommentToggler",
+  "description": "Toggle the visibility of comments in Jinja2 files making them opaque and improving Jinja2 template readability.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AndreaLombax/Jinja2CommentToggler"
+  },
+  "version": "0.0.3",
   "engines": {
     "vscode": "^1.103.0"
   },

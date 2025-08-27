@@ -1,13 +1,14 @@
 import * as vscode from 'vscode';
 
-let commentsHidden = false; // Stato toggle
-let decorationType: vscode.TextEditorDecorationType;
+let commentsHidden = false;
+let decorationType: vscode.TextEditorDecorationType | undefined;
 let statusBarItem: vscode.StatusBarItem;
 
 export function activate(context: vscode.ExtensionContext) {
-  // Crea un item nella status bar a sinistra con priorità 100
+  console.log('Activating Jinja2 Comment Toggler Extension.');
+
   statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-  statusBarItem.command = 'jinja2-comment-toggler.toggleComments'; // comando al click
+  statusBarItem.command = 'jinja2-comment-toggler.toggleComments';
   updateStatusBar();
   statusBarItem.show();
 
@@ -38,12 +39,16 @@ export function activate(context: vscode.ExtensionContext) {
       });
     }
 
+    console.log(`Comments found: ${comments.length}`);
+    
     if (!commentsHidden) {
       editor.setDecorations(decorationType, comments);
       commentsHidden = true;
+      console.log('Comments hidden.');
     } else {
       editor.setDecorations(decorationType, []);
       commentsHidden = false;
+      console.log('Comments shown.');
     }
 
     updateStatusBar();
@@ -57,15 +62,16 @@ function updateStatusBar() {
   if (commentsHidden) {
     statusBarItem.text = `$(eye-closed) Click to show comments`;
     statusBarItem.tooltip = 'Click to show comments';
-    statusBarItem.color = 'lightgreen'; // colore verde quando commenti nascosti
+    statusBarItem.color = 'lightgreen';
   } else {
     statusBarItem.text = `$(eye) Click to hide comments`;
     statusBarItem.tooltip = 'Click to hide comments';
-    statusBarItem.color = undefined; // colore default quando commenti visibili
+    statusBarItem.color = undefined;
   }
 }
 
 export function deactivate() {
+  console.log('Deactivating Jinja2 Comment Toggler Extension.');
   if (decorationType) {
     decorationType.dispose();
   }
